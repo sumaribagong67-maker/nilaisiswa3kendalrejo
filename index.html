@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nilai PJOK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--court:#1d5c46;--court-d:#14402f;--whistle:#f4c430;--ink:#15211c;--mute:#5c6b65;--paper:#f4f7f6;--card:#fff;--line:#d3dcd8;--bad:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 Barlow,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+h1,h2,.num{font-family:"Barlow Condensed",Barlow,sans-serif;letter-spacing:.01em}
+header{background:var(--court);color:#fff;border-bottom:4px solid var(--whistle)}
+.bar{max-width:1120px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header h1{margin:0;font-size:1.7rem}
+header small{display:block;color:#cfe3da;font-size:.85rem}
+main{max-width:1120px;margin:0 auto;padding:16px}
+button,input,select{font:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:8px 14px}
+button.pri{background:var(--court);border-color:var(--court);color:#fff;font-weight:600}
+button.pri:hover{background:var(--court-d)}
+button.ghost{background:transparent;color:#fff;border-color:#ffffff66}
+button.del{padding:4px 9px;color:var(--bad)}
+:focus-visible{outline:3px solid var(--whistle);outline-offset:2px}
+input,select{border:1px solid var(--line);border-radius:6px;padding:7px 9px;background:#fff;color:var(--ink)}
+label{font-size:.9rem;color:var(--mute);display:block;margin-bottom:3px}
+nav{display:flex;gap:4px;margin-bottom:14px;border-bottom:2px solid var(--line)}
+nav button{border:0;border-radius:6px 6px 0 0;background:transparent;padding:9px 16px;font-weight:600;color:var(--mute);margin-bottom:-2px;border-bottom:4px solid transparent}
+nav button[aria-selected=true]{color:var(--court);border-bottom-color:var(--whistle)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:14px}
+.kelas{display:flex;gap:6px;flex-wrap:wrap}
+.kelas button{min-width:44px;font-family:"Barlow Condensed",sans-serif;font-size:1.25rem;font-weight:700;padding:4px 12px}
+.kelas button[aria-pressed=true]{background:var(--court);color:#fff;border-color:var(--court)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:820px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-weight:600;color:var(--mute);font-size:.88rem;background:#eef3f1}
+td input[type=number]{width:60px;text-align:center;padding:7px 4px}
+td.nama{white-space:normal;min-width:170px}
+.jkm{display:none}
+.num{font-size:1.5rem;font-weight:700;text-align:center}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.85rem;font-weight:600}
+.p0{background:#cdeedd;color:#0d5a34}.p1{background:#d6e8f7;color:#124a78}.p2{background:#fbe9a8;color:#6b5000}.p3{background:#f8d3cf;color:#8c1c13}
+.add{padding:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:14px}
+.avg{padding:10px 14px;color:var(--mute);font-size:.95rem}
+.login{max-width:360px;margin:56px auto;padding:22px}
+.login h2{margin:0 0 14px;font-size:1.6rem}
+.login input{width:100%;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;padding:16px}
+.grid input{width:100%}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;display:none;max-width:90vw}
+#toast.err{background:var(--bad)}
+.hint{color:var(--mute);font-size:.9rem;margin:8px 0}
+@media (max-width:720px){
+  main{padding:12px}
+  #tNilai .scroll{overflow:visible}
+  #tNilai table{min-width:0;display:block}
+  #tNilai thead{display:none}
+  #tNilai tbody{display:block}
+  #tNilai tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 12px;border-bottom:1px solid var(--line)}
+  #tNilai td{display:block;border:0;padding:0;white-space:normal}
+  #tNilai td:nth-child(1),#tNilai td:nth-child(3){display:none}
+  #tNilai td.nama{grid-column:1/-1;font-weight:600;font-size:1.05rem;min-width:0}
+  .jkm{display:inline-block;margin-left:8px;padding:0 8px;border-radius:99px;background:#eef3f1;color:var(--mute);font-size:.8rem;font-weight:500}
+  #tNilai td[data-label]::before{content:attr(data-label);display:block;font-size:.8rem;color:var(--mute);margin-bottom:2px}
+  #tNilai td input[type=number]{width:100%;padding:10px}
+  #tNilai td.n{grid-column:1;text-align:left;align-self:center;font-size:1.8rem}
+  #tNilai td.p{grid-column:2;align-self:center;text-align:right}
+  #tNilai td:last-child{grid-column:1/-1;text-align:right}
+  .add input,.add select{width:100%}.add>div{flex:1 1 100%}
+  .row button{flex:1}
+}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:no-preference){button{transition:background .15s}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div><h1>Nilai PJOK</h1><small id="subtitle">Kelas 1 sampai 6</small></div>
+  <button class="ghost" id="btnKeluar" hidden>Keluar</button>
+</div></header>
+
+<main>
+<noscript><div class="card login"><h2>JavaScript nonaktif</h2><p>Aktifkan JavaScript di browser agar aplikasi bisa berjalan.</p></div></noscript>
+<!-- PESAN SETUP / ERROR -->
+<section id="vSetup" class="card login" hidden>
+  <h2 id="setupJudul"></h2>
+  <p id="setupIsi"></p>
+</section>
+<!-- LOGIN -->
+<section id="vLogin" class="card login" hidden>
+  <h2>Masuk</h2>
+  <label for="email">Email</label><input id="email" type="email" autocomplete="username">
+  <label for="pass">Kata sandi</label><input id="pass" type="password" autocomplete="current-password">
+  <button class="pri" id="btnMasuk">Masuk</button>
+</section>
+
+<!-- APLIKASI -->
+<section id="vApp" hidden>
+  <nav role="tablist">
+    <button role="tab" data-tab="nilai" aria-selected="true">Nilai</button>
+    <button role="tab" data-tab="rekap" aria-selected="false">Rekap</button>
+    <button role="tab" data-tab="set" aria-selected="false">Pengaturan</button>
+  </nav>
+
+  <div class="row">
+    <div><label for="sem">Semester</label><input id="sem" value="2026/2027 Ganjil"></div>
+    <div id="kelasWrap"><label>Kelas</label><div class="kelas" id="kelas"></div></div>
+  </div>
+
+  <!-- NILAI -->
+  <div id="tNilai">
+    <div class="card"><div class="scroll">
+      <table>
+        <thead><tr><th>No</th><th>Nama siswa</th><th>L/P</th><th>Sikap</th><th>Keterampilan</th><th>Pengetahuan</th><th>Kebugaran</th><th>Nilai akhir</th><th>Predikat</th><th></th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="avg" id="avg"></div></div>
+    <div class="row" style="margin-top:14px">
+      <button class="pri" id="btnSimpan">Simpan nilai</button>
+      <button id="btnCsv">Unduh CSV</button>
+    </div>
+    <div class="card add">
+      <div><label for="nNama">Nama siswa baru</label><input id="nNama" style="min-width:240px"></div>
+      <div><label for="nJk">L/P</label><select id="nJk"><option>L</option><option>P</option></select></div>
+      <button id="btnTambah">Tambah siswa</button>
+    </div>
+  </div>
+
+  <!-- REKAP -->
+  <div id="tRekap" hidden>
+    <div class="card scroll"><table style="min-width:640px">
+      <thead><tr><th>Kelas</th><th>Siswa</th><th>Sudah dinilai</th><th>Rata-rata</th><th>Sangat Baik</th><th>Baik</th><th>Cukup</th><th>Perlu Bimbingan</th></tr></thead>
+      <tbody id="rekapBody"></tbody>
+    </table></div>
+    <p class="hint">Rekap menghitung siswa yang keempat nilainya sudah terisi, untuk semester yang dipilih di atas.</p>
+  </div>
+
+  <!-- PENGATURAN -->
+  <div id="tSet" hidden>
+    <div class="card">
+      <div class="grid">
+        <div><label for="wSikap">Bobot sikap (%)</label><input id="wSikap" type="number" min="0" max="100"></div>
+        <div><label for="wKet">Bobot keterampilan (%)</label><input id="wKet" type="number" min="0" max="100"></div>
+        <div><label for="wPen">Bobot pengetahuan (%)</label><input id="wPen" type="number" min="0" max="100"></div>
+        <div><label for="wKeb">Bobot kebugaran (%)</label><input id="wKeb" type="number" min="0" max="100"></div>
+        <div><label for="bSB">Batas Sangat Baik</label><input id="bSB" type="number" min="0" max="100"></div>
+        <div><label for="bB">Batas Baik</label><input id="bB" type="number" min="0" max="100"></div>
+        <div><label for="bC">Batas Cukup</label><input id="bC" type="number" min="0" max="100"></div>
+      </div>
+    </div>
+    <p class="hint" id="totalBobot"></p>
+    <button class="pri" id="btnSet">Simpan pengaturan</button>
+  </div>
+</section>
+</main>
+<div id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// ====== ISI DUA BARIS INI (Supabase: Project Settings > API) ======
+const SUPABASE_URL = 'https://rampriornvymzgwecxuc.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_-tpp0BzDj-VGvKzEu4i0ww_xjHKHD2B';   // jangan pakai service_role key
+// ==================================================================
+
+let db = null;
+const kunciTerisi = !SUPABASE_URL.startsWith('ISI_') && !SUPABASE_KEY.startsWith('ISI_');
+const pustakaAda = typeof supabase !== 'undefined';
+if (pustakaAda && kunciTerisi) { try { db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch (e) { db = null; } }
+function tampilSetup(judul, isi){
+  $('#setupJudul').textContent = judul; $('#setupIsi').textContent = isi;
+  $('#vSetup').hidden = false; $('#vLogin').hidden = true; $('#vApp').hidden = true;
+}
+const $ = s => document.querySelector(s);
+const K = ['sikap','keterampilan','pengetahuan','kebugaran'];
+const PRED = ['Sangat Baik','Baik','Cukup','Perlu Bimbingan'];
+let cfg = null, kelas = 1, students = [], grades = {}, tab = 'nilai';
+
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sem = () => $('#sem').value.trim() || '2026/2027 Ganjil';
+function toast(msg, err){ const t=$('#toast'); t.textContent=msg; t.className=err?'err':''; t.style.display='block'; clearTimeout(toast.t); toast.t=setTimeout(()=>t.style.display='none',3200); }
+
+function nilaiAkhir(g){
+  if (K.some(k => g[k]===null || g[k]===undefined || g[k]==='' || isNaN(+g[k]))) return null;
+  const s = +g.sikap*cfg.bobot_sikap + +g.keterampilan*cfg.bobot_keterampilan + +g.pengetahuan*cfg.bobot_pengetahuan + +g.kebugaran*cfg.bobot_kebugaran;
+  return Math.round(s*10)/10;
+}
+function idxPredikat(n){
+  if (n===null) return -1;
+  if (n>=cfg.batas_sangat_baik) return 0;
+  if (n>=cfg.batas_baik) return 1;
+  if (n>=cfg.batas_cukup) return 2;
+  return 3;
+}
+const chip = i => i<0 ? '' : `<span class="chip p${i}">${PRED[i]}</span>`;
+
+// ---------- Login ----------
+async function mulai(){
+  const { data:{ session } } = await db.auth.getSession();
+  if (!session) { $('#vLogin').hidden=false; $('#vApp').hidden=true; $('#btnKeluar').hidden=true; return; }
+  $('#vLogin').hidden=true; $('#vApp').hidden=false; $('#btnKeluar').hidden=false;
+  const { data, error } = await db.from('settings').select('*').eq('id',1).single();
+  if (error) return toast('Gagal memuat pengaturan: '+error.message, true);
+  cfg = Object.fromEntries(Object.entries(data).map(([k,v]) => [k, typeof v==='string' ? Number(v) : v]));
+  isiPengaturan(); renderKelas(); muatKelas();
+}
+$('#btnMasuk').onclick = async () => {
+  const { error } = await db.auth.signInWithPassword({ email:$('#email').value.trim(), password:$('#pass').value });
+  if (error) return toast('Email atau kata sandi salah.', true);
+  $('#pass').value=''; mulai();
+};
+$('#pass').addEventListener('keydown', e => { if (e.key==='Enter') $('#btnMasuk').click(); });
+$('#btnKeluar').onclick = async () => { await db.auth.signOut(); mulai(); };
+
+// ---------- Tab ----------
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  tab = b.dataset.tab;
+  document.querySelectorAll('nav button').forEach(x => x.setAttribute('aria-selected', x===b));
+  $('#tNilai').hidden = tab!=='nilai'; $('#tRekap').hidden = tab!=='rekap'; $('#tSet').hidden = tab!=='set';
+  $('#kelasWrap').hidden = tab!=='nilai';
+  if (tab==='rekap') muatRekap();
+});
+$('#sem').addEventListener('change', () => { tab==='rekap' ? muatRekap() : muatKelas(); });
+
+// ---------- Nilai ----------
+function renderKelas(){
+  $('#kelas').innerHTML = [1,2,3,4,5,6].map(n => `<button aria-pressed="${n===kelas}" data-k="${n}">${n}</button>`).join('');
+  $('#kelas').querySelectorAll('button').forEach(b => b.onclick = () => { kelas=+b.dataset.k; renderKelas(); muatKelas(); });
+}
+async function muatKelas(){
+  const s = await db.from('students').select('*').eq('class_id',kelas).order('id');
+  if (s.error) return toast('Gagal memuat siswa: '+s.error.message, true);
+  students = s.data; grades = {};
+  if (students.length){
+    const g = await db.from('grades').select('*').eq('semester',sem()).in('student_id', students.map(x=>x.id));
+    if (g.error) return toast('Gagal memuat nilai: '+g.error.message, true);
+    g.data.forEach(r => grades[r.student_id] = r);
+  }
+  renderTabel();
+}
+function renderTabel(){
+  $('#subtitle').textContent = `Kelas ${kelas} · ${sem()}`;
+  if (!students.length){ $('#tbody').innerHTML = '<tr><td colspan="10">Belum ada siswa di kelas ini. Tambahkan lewat form di bawah.</td></tr>'; $('#avg').textContent=''; return; }
+  $('#tbody').innerHTML = students.map((st,i) => {
+    const g = grades[st.id] || {};
+    const LBL={sikap:'Sikap',keterampilan:'Keterampilan',pengetahuan:'Pengetahuan',kebugaran:'Kebugaran'};
+    const inp = K.map(k => `<td data-label="${LBL[k]}"><input type="number" min="0" max="100" inputmode="numeric" data-k="${k}" aria-label="${k} ${esc(st.nama)}" value="${g[k] ?? ''}"></td>`).join('');
+    return `<tr data-id="${st.id}"><td>${i+1}</td><td class="nama">${esc(st.nama)}<span class="jkm">${st.jenis_kelamin}</span></td><td>${st.jenis_kelamin}</td>${inp}<td class="num n"></td><td class="p"></td><td><button class="del" aria-label="Hapus ${esc(st.nama)}">Hapus</button></td></tr>`;
+  }).join('');
+  document.querySelectorAll('#tbody tr[data-id]').forEach(hitungBaris);
+  hitungRata();
+}
+function bacaBaris(tr){ const o={}; K.forEach(k => o[k] = tr.querySelector(`[data-k=${k}]`).value.trim()); return o; }
+function hitungBaris(tr){
+  const n = nilaiAkhir(bacaBaris(tr));
+  tr.querySelector('.n').textContent = n===null ? '–' : n.toFixed(1);
+  tr.querySelector('.p').innerHTML = chip(idxPredikat(n));
+}
+function hitungRata(){
+  const ns = [...document.querySelectorAll('#tbody tr[data-id]')].map(tr => nilaiAkhir(bacaBaris(tr))).filter(n => n!==null);
+  $('#avg').textContent = ns.length ? `Rata-rata nilai akhir kelas: ${(ns.reduce((a,b)=>a+b,0)/ns.length).toFixed(1)} (${ns.length} siswa sudah lengkap)` : 'Belum ada nilai lengkap.';
+}
+$('#tbody').addEventListener('input', e => { const tr=e.target.closest('tr'); if (tr){ hitungBaris(tr); hitungRata(); } });
+$('#tbody').addEventListener('click', async e => {
+  if (!e.target.classList.contains('del')) return;
+  const tr = e.target.closest('tr'), st = students.find(x => x.id===+tr.dataset.id);
+  if (!confirm(`Hapus ${st.nama}? Semua nilainya ikut terhapus.`)) return;
+  const { error } = await db.from('students').delete().eq('id', st.id);
+  if (error) return toast('Gagal menghapus: '+error.message, true);
+  toast('Siswa dihapus.'); muatKelas();
+});
+$('#btnTambah').onclick = async () => {
+  const nama = $('#nNama').value.trim();
+  if (!nama) return toast('Isi nama siswa dulu.', true);
+  const { error } = await db.from('students').insert({ nama, jenis_kelamin:$('#nJk').value, class_id:kelas });
+  if (error) return toast('Gagal menambah: '+error.message, true);
+  $('#nNama').value=''; toast('Siswa ditambahkan.'); muatKelas();
+};
+$('#btnSimpan').onclick = async () => {
+  const rows=[], kosong=[]; let salah=false;
+  document.querySelectorAll('#tbody tr[data-id]').forEach(tr => {
+    const id=+tr.dataset.id, r={ student_id:id, semester:sem() }; let ada=false;
+    const v = bacaBaris(tr);
+    K.forEach(k => { if (v[k]===''){ r[k]=null; } else { const n=+v[k]; if (isNaN(n)||n<0||n>100) salah=true; r[k]=n; ada=true; } });
+    if (ada) rows.push(r); else if (grades[id]) kosong.push(id);
+  });
+  if (salah) return toast('Nilai harus angka 0 sampai 100.', true);
+  if (!rows.length && !kosong.length) return toast('Belum ada nilai yang diisi.', true);
+  if (rows.length){ const { error } = await db.from('grades').upsert(rows, { onConflict:'student_id,semester' }); if (error) return toast('Gagal menyimpan: '+error.message, true); }
+  if (kosong.length){ const { error } = await db.from('grades').delete().eq('semester',sem()).in('student_id',kosong); if (error) return toast('Gagal menyimpan: '+error.message, true); }
+  toast('Nilai disimpan.'); muatKelas();
+};
+$('#btnCsv').onclick = () => {
+  const lines = [['No','Nama','L/P','Sikap','Keterampilan','Pengetahuan','Kebugaran','Nilai Akhir','Predikat']];
+  document.querySelectorAll('#tbody tr[data-id]').forEach((tr,i) => {
+    const st = students.find(x => x.id===+tr.dataset.id), v = bacaBaris(tr), n = nilaiAkhir(v), p = idxPredikat(n);
+    lines.push([i+1, st.nama, st.jenis_kelamin, v.sikap, v.keterampilan, v.pengetahuan, v.kebugaran, n===null?'':n, p<0?'':PRED[p]]);
+  });
+  const csv = '\ufeff' + lines.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
+  a.download = `nilai-pjok-kelas-${kelas}.csv`; a.click(); URL.revokeObjectURL(a.href);
+};
+
+// ---------- Rekap ----------
+async function muatRekap(){
+  const [s,g] = await Promise.all([ db.from('students').select('id,class_id'), db.from('grades').select('*').eq('semester',sem()) ]);
+  if (s.error || g.error) return toast('Gagal memuat rekap.', true);
+  const gm = Object.fromEntries(g.data.map(r => [r.student_id, r]));
+  $('#rekapBody').innerHTML = [1,2,3,4,5,6].map(c => {
+    const sis = s.data.filter(x => x.class_id===c), cnt=[0,0,0,0], ns=[];
+    sis.forEach(x => { const n = gm[x.id] ? nilaiAkhir(gm[x.id]) : null; if (n!==null){ ns.push(n); cnt[idxPredikat(n)]++; } });
+    const avg = ns.length ? (ns.reduce((a,b)=>a+b,0)/ns.length).toFixed(1) : '–';
+    return `<tr><td>Kelas ${c}</td><td>${sis.length}</td><td>${ns.length}</td><td>${avg}</td>${cnt.map(x=>`<td>${x}</td>`).join('')}</tr>`;
+  }).join('');
+}
+
+// ---------- Pengaturan ----------
+const F = { wSikap:'bobot_sikap', wKet:'bobot_keterampilan', wPen:'bobot_pengetahuan', wKeb:'bobot_kebugaran' };
+const B = { bSB:'batas_sangat_baik', bB:'batas_baik', bC:'batas_cukup' };
+function isiPengaturan(){
+  Object.entries(F).forEach(([id,k]) => $('#'+id).value = Math.round(cfg[k]*100));
+  Object.entries(B).forEach(([id,k]) => $('#'+id).value = cfg[k]);
+  totalBobot();
+}
+function totalBobot(){
+  const t = Object.keys(F).reduce((a,id) => a + (+$('#'+id).value||0), 0);
+  $('#totalBobot').textContent = `Total bobot: ${t}% ${t===100 ? '(sudah 100%)' : '(harus 100%)'}`;
+}
+Object.keys(F).forEach(id => $('#'+id).addEventListener('input', totalBobot));
+$('#btnSet').onclick = async () => {
+  const w = Object.keys(F).map(id => +$('#'+id).value), t = w.reduce((a,b)=>a+b,0);
+  if (w.some(x => !Number.isInteger(x) || x<0)) return toast('Bobot harus bilangan bulat, tanpa desimal.', true);
+  if (t!==100) return toast('Total bobot harus 100%.', true);
+  const sb=+$('#bSB').value, b=+$('#bB').value, c=+$('#bC').value;
+  if (!(sb>b && b>c && c>0)) return toast('Batas harus berurutan: Sangat Baik > Baik > Cukup.', true);
+  const upd = {}; Object.entries(F).forEach(([id,k]) => upd[k] = +$('#'+id).value/100);
+  upd.batas_sangat_baik=sb; upd.batas_baik=b; upd.batas_cukup=c;
+  const { error } = await db.from('settings').update(upd).eq('id',1);
+  if (error) return toast('Gagal menyimpan: '+error.message, true);
+  Object.assign(cfg, upd); toast('Pengaturan disimpan.'); muatKelas();
+};
+
+window.addEventListener('error', e => tampilSetup('Terjadi kesalahan', e.message));
+if (!pustakaAda) tampilSetup('Pustaka Supabase belum termuat', 'Periksa koneksi internet, lalu muat ulang halaman. Halaman ini perlu internet untuk berjalan.');
+else if (!kunciTerisi) tampilSetup('Isi kunci Supabase dulu', 'Buka index.html, lalu isi SUPABASE_URL dan SUPABASE_KEY di bagian atas script dengan data dari Project Settings > API.');
+else if (!db) tampilSetup('Alamat Supabase tidak valid', 'Periksa SUPABASE_URL di index.html. Bentuknya https://xxxx.supabase.co');
+else mulai().catch(e => tampilSetup('Tidak bisa terhubung ke Supabase', e.message));
+</script>
+</body>
+</html>
